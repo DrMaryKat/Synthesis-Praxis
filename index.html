@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8: Synthesis & Praxis | EDL 599</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #4a1c6b; --royal-purple: #6b2d8b; --soft-purple: #8b5aa8;
+            --lavender: #b794c7; --gold: #c9a227; --light-gold: #e6c85a;
+            --cream: #faf8f5; --warm-white: #fffef9; --text-dark: #2d2438;
+            --text-muted: #5a4d66; --border-light: rgba(74, 28, 107, 0.12);
+            --success-green: #2d8b4e; --info-blue: #2d6b8b;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Source Serif 4', 'Times New Roman', Georgia, serif; font-size: 17px; line-height: 1.7; color: var(--text-dark); background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%); margin: 0; padding: 0; min-height: 100vh; }
+        .skip-link { position: absolute; top: -50px; left: 0; background: var(--deep-purple); color: white; padding: 12px 24px; z-index: 1000; text-decoration: none; font-weight: 600; border-radius: 0 0 8px 0; transition: top 0.3s ease; }
+        .skip-link:focus { top: 0; outline: 3px solid var(--gold); outline-offset: 2px; }
+        header { background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%); color: white; padding: 3rem 2rem 2rem; position: relative; overflow: hidden; }
+        header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
+        .header-content { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+        .week-badge { display: inline-block; background: var(--gold); color: var(--deep-purple); padding: 0.3rem 1rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 20px; margin-bottom: 1rem; }
+        .final-badge { background: linear-gradient(135deg, #c94a4a, #a83232); color: white; margin-left: 0.5rem; }
+        .module-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 4.5vw, 2.5rem); font-weight: 700; margin: 0.5rem 0; line-height: 1.2; }
+        .module-subtitle { font-size: 1.15rem; opacity: 0.9; margin-top: 0.5rem; }
+        .epigraph { font-style: italic; font-size: 1.15rem; opacity: 0.95; margin: 1.5rem 0 0.5rem; padding-left: 1.5rem; border-left: 3px solid var(--gold); }
+        .epigraph-source { font-size: 0.95rem; opacity: 0.8; margin-left: 1.5rem; }
+        .module-nav { background: white; border-bottom: 1px solid var(--border-light); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-container { max-width: 900px; margin: 0 auto; padding: 0 1rem; display: flex; overflow-x: auto; }
+        .nav-link { display: block; padding: 1rem 1.25rem; color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s ease; }
+        .nav-link:hover { color: var(--deep-purple); background: var(--cream); }
+        .nav-link.active { color: var(--deep-purple); border-bottom-color: var(--gold); }
+        main { max-width: 900px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+        section { background: white; border-radius: 12px; padding: 2rem 2.5rem; margin-bottom: 2rem; box-shadow: 0 2px 20px rgba(74, 28, 107, 0.06); border: 1px solid var(--border-light); }
+        h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; color: var(--deep-purple); margin: 0 0 1.25rem 0; padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); display: flex; align-items: center; gap: 0.75rem; }
+        h2 .icon { font-size: 1.4rem; }
+        h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; color: var(--royal-purple); margin: 1.75rem 0 0.75rem 0; }
+        h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; color: var(--text-dark); margin: 1.25rem 0 0.5rem 0; }
+        p { margin: 0 0 1rem 0; }
+        ul, ol { margin: 0 0 1rem 0; padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        .note-box { background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%); border: 1px solid var(--gold); border-left: 4px solid var(--gold); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .note-box .note-title { font-weight: 600; color: var(--deep-purple); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .note-box p { margin: 0; font-size: 0.95rem; }
+        .critical-box { background: linear-gradient(135deg, #f5e6f5 0%, #efe0ef 100%); border: 1px solid var(--lavender); border-left: 4px solid var(--royal-purple); border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+        .critical-box .critical-title { font-weight: 600; color: var(--deep-purple); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+
+        /* Journey Review */
+        .journey-container { background: var(--cream); border-radius: 12px; padding: 2rem; margin: 1.5rem 0; }
+        .journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+        .journey-week { background: white; border-radius: 8px; padding: 1rem; text-align: center; border: 1px solid var(--border-light); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .journey-week:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(74, 28, 107, 0.12); }
+        .journey-week-num { display: inline-block; width: 32px; height: 32px; background: linear-gradient(135deg, var(--deep-purple), var(--royal-purple)); color: white; border-radius: 50%; line-height: 32px; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .journey-week h5 { margin: 0.5rem 0 0.25rem; color: var(--deep-purple); font-size: 0.9rem; }
+        .journey-week p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+
+        /* Final Project Card */
+        .final-project-card { background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%); border-radius: 16px; padding: 2.5rem; color: white; margin: 2rem 0; position: relative; overflow: hidden; }
+        .final-project-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); }
+        .final-project-card h3 { color: var(--gold); margin-top: 0; font-size: 1.5rem; position: relative; }
+        .final-project-card p { opacity: 0.95; position: relative; }
+        .project-options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; position: relative; }
+        .project-option { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 1.5rem; border: 2px solid rgba(255,255,255,0.2); }
+        .project-option h4 { color: var(--gold); margin: 0 0 0.75rem 0; font-size: 1.1rem; }
+        .project-option p { margin: 0; font-size: 0.95rem; opacity: 0.9; }
+        @media (max-width: 600px) { .project-options { grid-template-columns: 1fr; } }
+
+        /* Synthesis Components */
+        .synthesis-component { border: 2px solid var(--border-light); border-radius: 12px; margin: 1.5rem 0; overflow: hidden; }
+        .component-header { background: linear-gradient(135deg, var(--cream), #f0e8f5); padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 1rem; }
+        .component-number { width: 40px; height: 40px; background: var(--gold); color: var(--deep-purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; }
+        .component-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; color: var(--deep-purple); margin: 0; }
+        .component-body { padding: 1.5rem; }
+        .component-body ul { margin: 0; }
+        .word-count { display: inline-block; background: var(--lavender); color: var(--deep-purple); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-top: 1rem; }
+
+        /* Rubric */
+        .rubric-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+        .rubric-table th { background: var(--deep-purple); color: white; padding: 0.75rem 1rem; text-align: left; font-family: 'Playfair Display', Georgia, serif; }
+        .rubric-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+        .rubric-table tr:nth-child(even) { background: var(--cream); }
+        .rubric-table .criteria { font-weight: 600; color: var(--deep-purple); }
+        .rubric-table .points { text-align: center; font-weight: 700; color: var(--gold); }
+
+        /* Timeline */
+        .timeline-box { background: linear-gradient(135deg, #e8f4ea 0%, #d8edd8 100%); border-radius: 12px; padding: 1.5rem; margin: 1.5rem 0; }
+        .timeline-box h4 { color: var(--success-green); margin-top: 0; }
+        .timeline-item { display: flex; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(45, 139, 78, 0.2); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-date { font-weight: 600; color: var(--success-green); min-width: 120px; }
+        .timeline-task { flex: 1; }
+
+        /* Expandable */
+        .expandable { border: 1px solid var(--border-light); border-radius: 8px; margin: 1rem 0; overflow: hidden; }
+        .expandable-header { background: var(--cream); padding: 1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--deep-purple); transition: background 0.2s ease; }
+        .expandable-header:hover { background: #f0e8f5; }
+        .expandable-header::after { content: '+'; font-size: 1.5rem; font-weight: 400; }
+        .expandable.open .expandable-header::after { content: '−'; }
+        .expandable-content { padding: 0 1.25rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+        .expandable.open .expandable-content { padding: 1.25rem; max-height: 3000px; }
+
+        /* Activity Cards */
+        .activity-card { background: white; border: 2px solid var(--border-light); border-radius: 12px; margin-bottom: 2rem; overflow: hidden; }
+        .activity-header { background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 100%); color: white; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .activity-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 600; margin: 0; }
+        .activity-meta { display: flex; gap: 1rem; align-items: center; }
+        .badge { display: inline-block; padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .badge-required { background: var(--gold); color: var(--deep-purple); }
+        .badge-final { background: #c94a4a; color: white; }
+        .badge-time { background: rgba(255,255,255,0.2); color: white; }
+        .activity-body { padding: 1.5rem; }
+        .activity-purpose { background: var(--cream); padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.95rem; }
+        .resources-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.25rem 0; }
+        .resource-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: white; border: 2px solid var(--deep-purple); color: var(--deep-purple); border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s ease; }
+        .resource-btn:hover { background: var(--deep-purple); color: white; }
+        .resource-btn.primary { background: var(--deep-purple); color: white; }
+        .resource-btn.primary:hover { background: var(--royal-purple); }
+        .submission-box { background: linear-gradient(135deg, #e8f4ea 0%, #d8edd8 100%); border: 1px solid #a8d5a8; border-radius: 10px; padding: 1.5rem; margin-top: 1.5rem; }
+        .submission-box h4 { color: var(--success-green); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .file-requirements { background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .file-requirements ul { margin: 0.5rem 0 0 0; padding-left: 1.25rem; }
+        .file-requirements li { margin-bottom: 0.25rem; font-size: 0.95rem; }
+
+        /* Discussion */
+        .discussion-card { background: linear-gradient(135deg, #e8eef4 0%, #dde6ed 100%); border: 1px solid #a8c5d5; border-radius: 12px; padding: 1.5rem; margin-top: 2rem; }
+        .discussion-card h3 { color: var(--info-blue); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .discussion-prompt { background: white; padding: 1.25rem; border-radius: 8px; margin: 1rem 0; }
+        .grading-info { background: white; padding: 1rem 1.25rem; border-radius: 8px; margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .points-badge { background: var(--gold); color: var(--deep-purple); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 700; font-size: 1.1rem; }
+
+        /* Celebration Box */
+        .celebration-box { background: linear-gradient(135deg, var(--gold), var(--light-gold)); border-radius: 12px; padding: 2rem; text-align: center; margin: 2rem 0; }
+        .celebration-box h3 { color: var(--deep-purple); margin-top: 0; }
+        .celebration-box p { color: var(--text-dark); margin-bottom: 0; }
+        .celebration-emoji { font-size: 3rem; margin-bottom: 1rem; }
+
+        footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 768px) { header { padding: 2rem 1.25rem 1.5rem; } main { padding: 1.5rem 1rem 3rem; } section { padding: 1.5rem; } .journey-grid { grid-template-columns: repeat(2, 1fr); } .activity-header { flex-direction: column; align-items: flex-start; } .nav-link { padding: 0.75rem 1rem; font-size: 0.9rem; } }
+        @media print { .module-nav, .skip-link { display: none; } section { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; } }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <div class="header-content">
+            <span class="week-badge">Week 8</span>
+            <span class="week-badge final-badge">Final Week</span>
+            <h1 class="module-title">Synthesis & Praxis</h1>
+            <p class="module-subtitle">Bringing It All Together for Transformative Research</p>
+            <p class="epigraph">"The philosophers have only interpreted the world, in various ways. The point, however, is to change it."</p>
+            <p class="epigraph-source">— Karl Marx, Theses on Feuerbach</p>
+        </div>
+    </header>
+
+    <nav class="module-nav" aria-label="Module navigation">
+        <div class="nav-container">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#journey" class="nav-link">Our Journey</a>
+            <a href="#synthesis" class="nav-link">Final Project</a>
+            <a href="#praxis" class="nav-link">Toward Praxis</a>
+            <a href="#activities" class="nav-link">Activities</a>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="note-box">
+            <div class="note-title">🎯 Final Week</div>
+            <p>This is the culminating week of EDL 599. You will synthesize everything you have learned into a <strong>Final Synthesis Paper</strong> that demonstrates your readiness for dissertation-level critical phenomenological research.</p>
+        </div>
+
+        <!-- OVERVIEW SECTION -->
+        <section id="overview" aria-labelledby="overview-heading">
+            <h2 id="overview-heading"><span class="icon">📚</span> Overview</h2>
+            
+            <p>We arrive at the final week of our journey through critical phenomenology. Over the past seven weeks, you have engaged with foundational phenomenological concepts, critical theoretical frameworks, and practical research skills. Now it is time to <strong>synthesize</strong> this learning and to consider how your research will move from interpretation to <strong>praxis</strong>—from understanding the world to changing it.</p>
+
+            <p>Critical phenomenology is never merely academic. It emerges from the lived experiences of marginalized people and aims to return to those experiences with new understanding and new possibilities for liberation. Your research, rooted in the concrete experiences of real people in educational settings, has the potential to reveal structures of oppression and to illuminate pathways toward justice.</p>
+
+            <div class="critical-box">
+                <div class="critical-title">🔮 From Phenomenology to Praxis</div>
+                <p>The word "praxis" comes from Aristotle and was revived by Marx and Freire to mean <strong>theory-informed action</strong>. Critical phenomenology is not complete when we describe and analyze experience—it is complete when that understanding leads to transformation. Your final synthesis should point toward praxis: What needs to change? What can be done? How does your research serve justice?</p>
+            </div>
+
+            <h3>This Week's Learning Objectives</h3>
+            <ul>
+                <li>Synthesize the key concepts, methods, and commitments of critical phenomenology</li>
+                <li>Complete a comprehensive research proposal demonstrating methodological rigor</li>
+                <li>Articulate the critical contribution and justice implications of your research</li>
+                <li>Reflect on your growth as a critical phenomenological researcher</li>
+                <li>Consider how your research can contribute to transformative praxis</li>
+            </ul>
+
+            <h3>Required Reading</h3>
+            <div class="note-box">
+                <div class="note-title">📖 This Week's Reading</div>
+                <p>Review selected chapters from <em>50 Concepts for a Critical Phenomenology</em> that are most relevant to your specific research phenomenon. Choose 2-3 concepts you will foreground in your final paper. Additionally, revisit any critical theorist (Fanon, hooks, Yancy, Ahmed) whose work most informs your study.</p>
+            </div>
+        </section>
+
+        <!-- JOURNEY SECTION -->
+        <section id="journey" aria-labelledby="journey-heading">
+            <h2 id="journey-heading"><span class="icon">🗺️</span> Our Journey Through Critical Phenomenology</h2>
+            
+            <p>Before we look forward to your final synthesis, let us look back at the ground we have covered together.</p>
+
+            <div class="journey-container">
+                <div class="journey-grid">
+                    <div class="journey-week">
+                        <span class="journey-week-num">1</span>
+                        <h5>Foundations</h5>
+                        <p>Husserl, intentionality, the phenomenological attitude</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">2</span>
+                        <h5>Embodiment</h5>
+                        <p>Merleau-Ponty, de Beauvoir, lived body, critical turn</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">3</span>
+                        <h5>Race & Critique</h5>
+                        <p>Fanon, racist habits, critical methodology</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">4</span>
+                        <h5>Research Design</h5>
+                        <p>Positionality, power, critical questions</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">5</span>
+                        <h5>Space & Interview</h5>
+                        <p>hooks, radical space, interview protocol</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">6</span>
+                        <h5>Time & Analysis</h5>
+                        <p>Yancy, sedimentation, reading for power</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">7</span>
+                        <h5>Writing & Ethics</h5>
+                        <p>Voice, representation, ethical care</p>
+                    </div>
+                    <div class="journey-week">
+                        <span class="journey-week-num">8</span>
+                        <h5>Synthesis</h5>
+                        <p>Integration, praxis, transformation</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Key Threads to Weave Together</h3>
+            
+            <div class="expandable">
+                <div class="expandable-header">Phenomenological Foundations</div>
+                <div class="expandable-content">
+                    <ul>
+                        <li><strong>Intentionality:</strong> Consciousness is always consciousness <em>of</em> something</li>
+                        <li><strong>Lifeworld:</strong> The taken-for-granted background of all experience</li>
+                        <li><strong>Reduction/Bracketing:</strong> Suspending assumptions to see freshly</li>
+                        <li><strong>Lived experience:</strong> Experience as it is lived, before reflection</li>
+                        <li><strong>Phenomenological description:</strong> Rich, concrete accounts of experience</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="expandable">
+                <div class="expandable-header">Critical Enhancements</div>
+                <div class="expandable-content">
+                    <ul>
+                        <li><strong>Embodiment as political:</strong> Bodies are marked, gendered, racialized</li>
+                        <li><strong>Power shapes experience:</strong> What we can experience depends on our position</li>
+                        <li><strong>History is sedimented:</strong> The past lives on in habits, atmospheres, structures</li>
+                        <li><strong>The gaze constitutes:</strong> Bodies are made meaningful through how they are seen</li>
+                        <li><strong>Space is lived politically:</strong> Who belongs? Who is "at home"?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="expandable">
+                <div class="expandable-header">Methodological Commitments</div>
+                <div class="expandable-content">
+                    <ul>
+                        <li><strong>Positionality matters:</strong> The researcher is positioned, not neutral</li>
+                        <li><strong>Center marginalized voices:</strong> Those most affected are experts on their experience</li>
+                        <li><strong>Read for power:</strong> Analyze how structures shape experience</li>
+                        <li><strong>Write ethically:</strong> Honor participant voices without exploitation</li>
+                        <li><strong>Aim for praxis:</strong> Research should serve justice and transformation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL PROJECT SECTION -->
+        <section id="synthesis" aria-labelledby="synthesis-heading">
+            <h2 id="synthesis-heading"><span class="icon">📝</span> Final Synthesis Paper</h2>
+            
+            <div class="final-project-card">
+                <h3>Your Final Assignment: Critical Phenomenological Research Proposal</h3>
+                <p>This paper synthesizes all the work you have done throughout the course into a comprehensive research proposal. It demonstrates your readiness for dissertation-level critical phenomenological research.</p>
+                <div class="project-options">
+                    <div class="project-option">
+                        <h4>Option A: Full Proposal</h4>
+                        <p>A complete research proposal ready for dissertation committee review or IRB submission. Ideal if you are preparing for comprehensive exams or prospectus.</p>
+                    </div>
+                    <div class="project-option">
+                        <h4>Option B: Pilot Study Report</h4>
+                        <p>A proposal plus preliminary findings from 1-2 pilot interviews. Ideal if you have begun data collection and want to demonstrate the approach in action.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Required Components</h3>
+            <p>Your Final Synthesis Paper must include all of the following components, which you have been developing throughout the course:</p>
+
+            <div class="synthesis-component">
+                <div class="component-header">
+                    <div class="component-number">1</div>
+                    <div class="component-title">Introduction & Problem Statement</div>
+                </div>
+                <div class="component-body">
+                    <ul>
+                        <li>What is the phenomenon you are studying?</li>
+                        <li>Why does it matter? What is at stake—especially for marginalized communities?</li>
+                        <li>What is the critical dimension? How is this phenomenon shaped by power?</li>
+                        <li>What are your research questions?</li>
+                    </ul>
+                    <span class="word-count">~500-750 words</span>
+                </div>
+            </div>
+
+            <div class="synthesis-component">
+                <div class="component-header">
+                    <div class="component-number">2</div>
+                    <div class="component-title">Literature Review</div>
+                </div>
+                <div class="component-body">
+                    <ul>
+                        <li>What does existing research say about your phenomenon?</li>
+                        <li>What phenomenological concepts will guide your study?</li>
+                        <li>What critical theoretical framework(s) will you use?</li>
+                        <li>What gaps exist that your research will address?</li>
+                    </ul>
+                    <p><em>Draw on your Week 3 Literature Review assignment.</em></p>
+                    <span class="word-count">~750-1000 words</span>
+                </div>
+            </div>
+
+            <div class="synthesis-component">
+                <div class="component-header">
+                    <div class="component-number">3</div>
+                    <div class="component-title">Positionality Statement</div>
+                </div>
+                <div class="component-body">
+                    <ul>
+                        <li>Who are you in relation to this research?</li>
+                        <li>How do your identities and experiences shape your perspective?</li>
+                        <li>What insider/outsider dynamics are at play?</li>
+                        <li>What blind spots might you have? How will you address them?</li>
+                    </ul>
+                    <p><em>Revise and refine your Week 4 Positionality Statement.</em></p>
+                    <span class="word-count">~500-750 words</span>
+                </div>
+            </div>
+
+            <div class="synthesis-component">
+                <div class="component-header">
+                    <div class="component-number">4</div>
+                    <div class="component-title">Methodology</div>
+                </div>
+                <div class="component-body">
+                    <ul>
+                        <li><strong>Participants:</strong> Who will you interview? How many? How will you recruit?</li>
+                        <li><strong>Data Collection:</strong> Your interview protocol (from Week 5)</li>
+                        <li><strong>Data Analysis:</strong> Your analysis plan (from Week 6)</li>
+                        <li><strong>Quality & Ethics:</strong> Trustworthiness strategies and ethical considerations</li>
+                    </ul>
+                    <span class="word-count">~1000-1500 words</span>
+                </div>
+            </div>
+
+            <div class="synthesis-component">
+                <div class="component-header">
+                    <div class="component-number">5</div>
+                    <div class="component-title">Critical Contribution & Implications for Praxis</div>
+                </div>
+                <div class="component-body">
+                    <ul>
+                        <li>What will this research contribute to the field?</li>
+                        <li>How does it advance critical phenomenology specifically?</li>
+                        <li>What are the implications for practice—for educators, leaders, policymakers?</li>
+                        <li>How does this research serve justice? What transformation does it aim toward?</li>
+                    </ul>
+                    <span class="word-count">~500-750 words</span>
+                </div>
+            </div>
+
+            <div class="synthesis-component">
+                <div class="component-header">
+                    <div class="component-number">6</div>
+                    <div class="component-title">Writing Sample (for Option A) OR Preliminary Findings (for Option B)</div>
+                </div>
+                <div class="component-body">
+                    <p><strong>Option A:</strong> Include or revise your Week 7 writing sample, demonstrating your phenomenological voice.</p>
+                    <p><strong>Option B:</strong> Present preliminary themes from pilot interviews with critical analysis.</p>
+                    <span class="word-count">~1000-1500 words</span>
+                </div>
+            </div>
+
+            <h3>Evaluation Rubric</h3>
+
+            <table class="rubric-table">
+                <thead>
+                    <tr>
+                        <th>Criteria</th>
+                        <th>Description</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="criteria">Phenomenological Rigor</td>
+                        <td>Demonstrates understanding of phenomenological concepts, methods, and commitments</td>
+                        <td class="points">25</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Critical Framework</td>
+                        <td>Integrates critical theory effectively; attends to power, history, and social position</td>
+                        <td class="points">25</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Methodological Coherence</td>
+                        <td>Research design is clear, feasible, and aligned with critical phenomenological approach</td>
+                        <td class="points">20</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Writing Quality</td>
+                        <td>Writing is clear, evocative, and demonstrates developing phenomenological voice</td>
+                        <td class="points">15</td>
+                    </tr>
+                    <tr>
+                        <td class="criteria">Praxis Orientation</td>
+                        <td>Articulates implications for justice and transformation; research serves liberatory ends</td>
+                        <td class="points">15</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="timeline-box">
+                <h4>📅 Suggested Timeline</h4>
+                <div class="timeline-item">
+                    <div class="timeline-date">Days 1-2</div>
+                    <div class="timeline-task">Gather all previous assignments; create outline integrating all components</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Days 3-4</div>
+                    <div class="timeline-task">Draft Introduction, Literature Review, and Positionality sections</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Days 5-6</div>
+                    <div class="timeline-task">Draft Methodology and Critical Contribution sections</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Day 7</div>
+                    <div class="timeline-task">Revise, polish, and submit</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRAXIS SECTION -->
+        <section id="praxis" aria-labelledby="praxis-heading">
+            <h2 id="praxis-heading"><span class="icon">✊</span> Toward Praxis: Research for Transformation</h2>
+            
+            <p>Critical phenomenology is not an academic exercise. It emerges from real experiences of oppression and aims toward real transformation. As you complete this course and continue your research journey, hold onto this commitment: <strong>your research should make a difference.</strong></p>
+
+            <h3>What Does Praxis Look Like?</h3>
+
+            <div class="expandable">
+                <div class="expandable-header">Praxis in Research Design</div>
+                <div class="expandable-content">
+                    <ul>
+                        <li>Centering the research questions that matter most to affected communities</li>
+                        <li>Involving participants as collaborators, not just subjects</li>
+                        <li>Designing research that will be useful to those whose experiences you study</li>
+                        <li>Considering how findings will be shared back with participants and communities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="expandable">
+                <div class="expandable-header">Praxis in Analysis & Writing</div>
+                <div class="expandable-content">
+                    <ul>
+                        <li>Naming structures of oppression clearly and specifically</li>
+                        <li>Honoring participant expertise and resistance, not just their suffering</li>
+                        <li>Writing accessibly so findings can reach those who need them</li>
+                        <li>Including concrete recommendations for change</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="expandable">
+                <div class="expandable-header">Praxis in Dissemination</div>
+                <div class="expandable-content">
+                    <ul>
+                        <li>Publishing in venues that reach practitioners and policymakers</li>
+                        <li>Creating resources for educators, students, and communities</li>
+                        <li>Presenting findings to school boards, legislatures, and community organizations</li>
+                        <li>Using research to advocate for policy change</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="critical-box">
+                <div class="critical-title">🔮 A Final Critical Reminder</div>
+                <p>As Fanon reminds us, understanding oppression is not enough—we must work toward liberation. As hooks teaches, education can be the practice of freedom. As Yancy shows, even small moments carry the weight of history and the possibility of change. Your research is part of this larger project. May it serve justice. May it honor the lives and experiences of those you study. May it contribute to a world where all can flourish.</p>
+            </div>
+        </section>
+
+        <!-- ACTIVITIES SECTION -->
+        <section id="activities" aria-labelledby="activities-heading">
+            <h2 id="activities-heading"><span class="icon">✏️</span> This Week's Activities</h2>
+            
+            <p>Complete all activities by the course deadline.</p>
+
+            <!-- Activity 1: Final Reflection -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 1: Final Reflection (500-750 words)</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-required">Required</span>
+                        <span class="badge badge-time">⏱️ 45-60 min</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">Reflect on your growth as a critical phenomenological researcher over these eight weeks.</div>
+
+                    <h4>Prompt:</h4>
+                    <ol>
+                        <li>What is the most significant insight you have gained about critical phenomenology? How has it changed how you think about research?</li>
+                        <li>How has your understanding of your own positionality deepened through this course?</li>
+                        <li>What aspect of critical phenomenological research do you find most challenging? Most exciting?</li>
+                        <li>How do you envision your research contributing to praxis—to justice and transformation?</li>
+                    </ol>
+
+                    <div class="resources-row">
+                        <a href="Week8_Final_Reflection_Template.docx" class="resource-btn primary" download>📄 Download Reflection Template</a>
+                    </div>
+
+                    <div class="submission-box">
+                        <h4>📤 Submit Activity 1</h4>
+                        <div class="file-requirements">
+                            <ul><li>Format: .docx</li><li>Naming: YourLastName_Week8_FinalReflection.docx</li><li>Length: 500-750 words</li></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2: Final Synthesis Paper -->
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h3 class="activity-title">Activity 2: Final Synthesis Paper</h3>
+                    <div class="activity-meta">
+                        <span class="badge badge-final">FINAL PROJECT</span>
+                        <span class="badge badge-time">⏱️ 8-12 hours</span>
+                    </div>
+                </div>
+                <div class="activity-body">
+                    <div class="activity-purpose">Your comprehensive critical phenomenological research proposal demonstrating mastery of course concepts and readiness for dissertation research.</div>
+
+                    <h4>Requirements:</h4>
+                    <ul>
+                        <li><strong>Length:</strong> 4,500-6,000 words (approximately 15-20 pages)</li>
+                        <li><strong>Format:</strong> APA 7th Edition</li>
+                        <li><strong>Components:</strong> All six sections described above</li>
+                        <li><strong>Appendices:</strong> Include your Interview Protocol and any other relevant materials</li>
+                    </ul>
+
+                    <div class="resources-row">
+                        <a href="Week8_Final_Synthesis_Paper_Template.docx" class="resource-btn primary" download>📄 Download Final Paper Template</a>
+                        <a href="Week8_Final_Paper_Checklist.docx" class="resource-btn" download>✓ Download Submission Checklist</a>
+                    </div>
+
+                    <div class="submission-box">
+                        <h4>📤 Submit Final Synthesis Paper</h4>
+                        <div class="file-requirements">
+                            <ul>
+                                <li>Format: .docx</li>
+                                <li>Naming: YourLastName_FinalSynthesisPaper.docx</li>
+                                <li>Length: 4,500-6,000 words</li>
+                                <li>Include all required components</li>
+                            </ul>
+                        </div>
+                        <p style="font-size: 0.95rem; margin-top: 1rem;"><strong>💯 Total Points: 100</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discussion -->
+            <div class="discussion-card">
+                <h3>💬 Final Discussion: Our Critical Phenomenological Community</h3>
+                
+                <div class="discussion-prompt">
+                    <p><strong>Discussion Prompt (300-400 words):</strong></p>
+                    <p>As we conclude our journey together, share with your colleagues:</p>
+                    <ol>
+                        <li>What is the phenomenon you are studying, and why does it matter?</li>
+                        <li>What is one thing you learned from a colleague this semester that shaped your thinking?</li>
+                        <li>What hope do you carry forward for how critical phenomenological research can contribute to more just and humane educational spaces?</li>
+                    </ol>
+                    <p><strong>Peer Responses:</strong> Respond to <strong>at least TWO</strong> colleagues with appreciation, encouragement, and/or connections to your own work.</p>
+                </div>
+
+                <div class="grading-info">
+                    <div><strong>💯 Grading:</strong> 25 points</div>
+                    <span class="points-badge">25 pts</span>
+                </div>
+            </div>
+
+            <div class="celebration-box">
+                <div class="celebration-emoji">🎓</div>
+                <h3>Congratulations!</h3>
+                <p>You have completed EDL 599: Critical Phenomenology in Educational Research & Leadership. You are now equipped with powerful tools for understanding lived experience and revealing structures of power in education. Use them well. The world needs your research.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>EDL 599: Critical Phenomenology · Week 8: Synthesis & Praxis</p>
+        <p>Spring 2026 · Dr. M. Boudreaux · Southern Connecticut State University</p>
+    </footer>
+
+    <script>
+        // Expandable sections
+        document.querySelectorAll('.expandable').forEach(section => {
+            const header = section.querySelector('.expandable-header');
+            header.addEventListener('click', () => section.classList.toggle('open'));
+            header.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); section.classList.toggle('open'); }
+            });
+        });
+
+        // Navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) link.classList.add('active');
+                    });
+                }
+            });
+        }, { rootMargin: '-20% 0px -80% 0px' });
+        sections.forEach(section => observer.observe(section));
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                const navHeight = document.querySelector('.module-nav').offsetHeight;
+                window.scrollTo({ top: target.offsetTop - navHeight - 20, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
